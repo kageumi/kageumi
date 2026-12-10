@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="color-scheme" content="light dark">
+    <meta
+      name="description"
+      content="b8y is a student learning programming by building for the web."
+    >
+    <meta
+      name="theme-color"
+      content="#ffffff"
+      media="(prefers-color-scheme: light)"
+    >
+    <meta
+      name="theme-color"
+      content="#000000"
+      media="(prefers-color-scheme: dark)"
+    >
+    <link rel="icon" href="favicon.ico">
+    <title>b8y</title>
+    <style>
+      :root {
+        color-scheme: light dark;
+        --text: light-dark(#1d1d1f, #f5f5f7);
+        --muted: light-dark(#6e6e73, #a1a1a6);
+        --link: light-dark(#06c, #2997ff);
+        --bg: light-dark(#fff, #000);
+        --line: light-dark(#dedede, #292929);
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        color: var(--text);
+        background: var(--bg);
+        font-family:
+          ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
+          Roboto, "Helvetica Neue", Arial, sans-serif;
+        -webkit-font-smoothing: antialiased;
+      }
+      main,
+      footer {
+        width: min(720px, calc(100% - clamp(40px, 7vw, 64px)));
+        margin-inline: auto;
+      }
+      h1,
+      h2,
+      p {
+        margin: 0;
+      }
+      header {
+        padding-block: clamp(56px, 9vw, 80px);
+      }
+      h1 {
+        font-size: clamp(68px, 11vw, 96px);
+        line-height: 0.96;
+        letter-spacing: -0.05em;
+      }
+      .role,
+      .section > p,
+      footer {
+        color: var(--muted);
+      }
+      .role {
+        margin-top: 14px;
+        font-size: clamp(29px, 5vw, 40px);
+        line-height: 1.12;
+        letter-spacing: -0.035em;
+      }
+      .section,
+      footer {
+        border-top: 1px solid var(--line);
+      }
+      .section {
+        padding-block: clamp(38px, 6vw, 50px);
+      }
+      .section > h2 {
+        margin-bottom: 16px;
+        font-size: clamp(18px, 2.4vw, 19px);
+        line-height: 1.25;
+        letter-spacing: -0.015em;
+      }
+      .section > p {
+        max-width: 620px;
+        font-size: clamp(19px, 2.8vw, 21px);
+        line-height: 1.5;
+        letter-spacing: -0.015em;
+      }
+      .section strong {
+        color: var(--text);
+      }
+      .contact-list {
+        display: grid;
+        justify-items: start;
+      }
+      .contact-link {
+        display: inline-flex;
+        align-items: center;
+        min-height: 44px;
+        max-width: 100%;
+        padding: 6px 0;
+        border: 0;
+        color: var(--link);
+        background: none;
+        font: inherit;
+        font-size: clamp(18px, 2.7vw, 20px);
+        text-align: left;
+        text-decoration: none;
+        overflow-wrap: anywhere;
+        cursor: pointer;
+      }
+      .contact-link::after {
+        content: "›";
+        margin-left: 5px;
+      }
+      .contact-link:hover {
+        text-decoration: underline;
+      }
+      .contact-link:focus-visible {
+        outline: 3px solid var(--link);
+        outline-color: color-mix(in srgb, var(--link) 35%, transparent);
+        outline-offset: 3px;
+      }
+      footer {
+        display: flex;
+        justify-content: space-between;
+        padding: 26px 0 34px;
+        font-size: 12px;
+      }
+      @media (scripting: enabled) {
+        .reveal {
+          opacity: 0;
+          visibility: hidden;
+          transform: translateY(20px);
+          transition:
+            opacity 600ms cubic-bezier(0.16, 1, 0.3, 1),
+            transform 600ms cubic-bezier(0.16, 1, 0.3, 1),
+            visibility 0s;
+        }
+        .reveal.visible {
+          opacity: 1;
+          visibility: visible;
+          transform: none;
+        }
+      }
+      .toast {
+        position: fixed;
+        bottom: 24px;
+        left: 50%;
+        z-index: 1;
+        max-width: calc(100% - 40px);
+        padding: 10px 16px;
+        border-radius: 99px;
+        color: #fff;
+        background: #1d1d1fe6;
+        font-size: 13px;
+        opacity: 0;
+        transform: translate(-50%, 8px);
+        transition:
+          opacity 200ms ease,
+          transform 200ms ease;
+        pointer-events: none;
+      }
+      .toast.visible {
+        opacity: 1;
+        transform: translateX(-50%);
+      }
+      @media (max-width: 640px) {
+        footer {
+          flex-direction: column;
+          gap: 6px;
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .reveal,
+        .reveal.visible {
+          opacity: 1;
+          visibility: visible;
+          transform: none;
+          transition: none;
+        }
+        .toast {
+          transition: none;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <header>
+        <h1 class="reveal">b8y</h1>
+        <p class="role reveal">Student and developer.</p>
+      </header>
+      <section class="section reveal">
+        <h2>About</h2>
+        <p>
+          I'm a middle school student exploring technology through code. I like
+          understanding how things work and turning simple ideas into useful
+          projects.
+        </p>
+      </section>
+      <section class="section reveal">
+        <h2>Skills</h2>
+        <p>
+          Learning <strong>Java</strong> and building for the web with
+          <strong>HTML, CSS, and JavaScript.</strong>
+        </p>
+      </section>
+      <section class="section reveal">
+        <h2>Contact</h2>
+        <div class="contact-list">
+          <button class="contact-link" type="button" data-copy="kageumi">
+            WeChat · kageumi
+          </button>
+          <a class="contact-link" href="mailto:iqboost@icloud.com">
+            Email · iqboost@icloud.com
+          </a>
+          <a
+            class="contact-link"
+            href="https://github.com/kageumi"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="GitHub · kageumi (opens in new tab)"
+          >
+            GitHub · kageumi
+          </a>
+        </div>
+      </section>
+    </main>
+    <footer class="reveal">
+      <span>© <span id="year"></span> b8y</span>
+      <span>Designed and built with care.</span>
+    </footer>
+    <div class="toast" role="status"></div>
+    <script>
+      const toast = document.querySelector(".toast");
+      const copyButton = document.querySelector("[data-copy]");
+      const year = document.getElementById("year");
+      let toastTimer;
+      if (year) year.textContent = new Date().getFullYear();
+      if (copyButton && toast) {
+        copyButton.addEventListener("click", async () => {
+          const value = copyButton.dataset.copy;
+          try {
+            await navigator.clipboard.writeText(value);
+            toast.textContent = "WeChat ID copied";
+          } catch {
+            toast.textContent = `Copy failed · WeChat: ${value}`;
+          }
+          toast.classList.add("visible");
+          clearTimeout(toastTimer);
+          toastTimer = setTimeout(() => toast.classList.remove("visible"), 1600);
+        });
+      }
+      const io = new IntersectionObserver(
+        (entries, observer) =>
+          entries
+            .filter((entry) => entry.isIntersecting)
+            .forEach((entry, index) => {
+              entry.target.style.transitionDelay = `${index * 60}ms`;
+              entry.target.classList.add("visible");
+              observer.unobserve(entry.target);
+            }),
+        { threshold: 0.15 },
+      );
+      document.querySelectorAll(".reveal").forEach((el) => io.observe(el));
+    </script>
+  </body>
+</html>
